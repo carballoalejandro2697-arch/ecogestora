@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<style>
+:root{
+  --font-sans: Arial, sans-serif;
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#f7f7f7;
+  --color-border-tertiary:#dcdcdc;
+  --color-text-primary:#111111;
+  --color-text-secondary:#555555;
+  --border-radius-lg:20px;
+  --border-radius-md:12px;
+}
+</style>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.art-wrap { max-width: 680px; }
+.art-header { background: #085041; color: white; padding: 2.5rem 2rem 3rem; border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0; }
+.art-cat { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #5DCAA5; margin-bottom: 10px; }
+.art-title { font-size: 26px; font-weight: 500; line-height: 1.25; color: white; margin-bottom: 10px; }
+.art-sub { font-size: 15px; color: rgba(255,255,255,0.72); line-height: 1.6; margin-bottom: 1.5rem; }
+.art-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.art-author { display: flex; align-items: center; gap: 8px; }
+.art-av { width: 38px; height: 38px; background: #1D9E75; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: white; flex-shrink: 0; }
+.art-author-info p { font-size: 13px; font-weight: 500; color: white; }
+.art-author-info span { font-size: 11px; color: rgba(255,255,255,0.6); }
+.art-date { font-size: 12px; color: rgba(255,255,255,0.55); display: flex; align-items: center; gap: 5px; }
+.art-date i { font-size: 14px; }
+.art-body { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-top: none; border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg); padding: 2rem; }
+.lead { font-size: 17px; color: var(--color-text-primary); line-height: 1.75; margin-bottom: 2rem; border-left: 3px solid #1D9E75; padding-left: 1rem; border-radius: 0; }
+.section-head { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin: 2rem 0 0.75rem; display: flex; align-items: center; gap: 10px; }
+.section-head i { font-size: 20px; color: #1D9E75; }
+.body-p { font-size: 15px; color: var(--color-text-secondary); line-height: 1.75; margin-bottom: 1rem; }
+.quote-block { background: #E1F5EE; border-left: 3px solid #1D9E75; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0; }
+.quote-text { font-size: 14px; color: #085041; line-height: 1.7; font-style: italic; margin-bottom: 6px; }
+.quote-ref { font-size: 12px; color: #0F6E56; font-weight: 500; }
+.law-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 1.5rem 0; }
+.law-card { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 1rem; }
+.law-card .law-tag { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #1D9E75; font-weight: 500; margin-bottom: 5px; }
+.law-card h4 { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 5px; line-height: 1.3; }
+.law-card p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+.circle-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 1.5rem 0; }
+.circle-step { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 0.85rem; text-align: center; }
+.circle-step .cs-icon { width: 36px; height: 36px; background: #E1F5EE; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+.circle-step .cs-icon i { font-size: 18px; color: #1D9E75; }
+.circle-step h5 { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+.circle-step p { font-size: 11px; color: var(--color-text-secondary); line-height: 1.4; }
+.highlight-box { background: #085041; border-radius: var(--border-radius-md); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+.highlight-box p { font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.7; }
+.highlight-box strong { color: #5DCAA5; font-weight: 500; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 2rem 0 1rem; }
+.tag { font-size: 11px; background: #E1F5EE; color: #085041; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+.art-footer { border-top: 0.5px solid var(--color-border-tertiary); padding-top: 1.5rem; margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; }
+.share-btns { display: flex; gap: 8px; }
+.share-btn { font-size: 12px; color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); padding: 6px 14px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 5px; background: var(--color-background-primary); }
+.share-btn i { font-size: 14px; }
+.cta-inline { background: #1D9E75; color: white; font-size: 13px; padding: 8px 20px; border-radius: 20px; border: none; cursor: pointer; }
+</style>
+
+<h2 class="sr-only">Artículo de divulgación ambiental: obsolescencia programada, economía circular, normativa ambiental argentina y educación ambiental.</h2>
+
+<div class="art-wrap">
+<div class="art-header">
+  <div class="art-cat"><i class="ti ti-leaf" aria-hidden="true" style="font-size:12px;margin-right:4px;"></i>Divulgación ambiental · Economía y derecho</div>
+  <div class="art-title">Del residuo al recurso: por qué la economía circular es el camino que Argentina ya eligió</div>
+  <div class="art-sub">Obsolescencia programada, reciclaje, economía popular y el marco legal que nos ampara: un recorrido por los pilares de la gestión ambiental contemporánea.</div>
+  <div class="art-meta">
+    <div class="art-author">
+      <div class="art-av">EG</div>
+      <div class="art-author-info">
+        <p>Técnica en gestión ambiental</p>
+        <span>Egresada del Colegio PPA Francisco · EcoGestora</span>
+      </div>
+    </div>
+    <div class="art-date"><i class="ti ti-calendar" aria-hidden="true"></i> Mayo 2025</div>
+  </div>
+</div>
+
+<div class="art-body">
+
+  <p class="lead">Cada año, millones de productos son descartados antes de cumplir su vida útil real. No porque se rompan solos: porque están diseñados para eso. Entender este fenómeno es el primer paso para construir una economía que cuide tanto a las personas como al planeta.</p>
+
+  <div class="section-head"><i class="ti ti-clock-off" aria-hidden="true"></i>Obsolescencia programada: el negocio de lo descartable</div>
+  <p class="body-p">La obsolescencia programada es la práctica —muchas veces deliberada— de diseñar productos con una vida útil artificialmente acortada. Puede ser física (una pieza que falla prematuramente), percibida (un modelo "viejo" que el mercado desprecia aunque funcione bien) o de software (actualizaciones que enlentecen dispositivos anteriores).</p>
+  <p class="body-p">El resultado es siempre el mismo: más basura, más extracción de recursos naturales, más gasto para las familias. En Argentina, donde el poder adquisitivo es un bien escaso, este modelo golpea especialmente a los sectores más vulnerables. Un celular que dura tres años en lugar de diez no es un problema tecnológico: es un problema político y ambiental.</p>
+
+  <div class="quote-block">
+    <div class="quote-text">"El ambiente es patrimonio común de todos. Toda persona tiene derecho a un ambiente sano, equilibrado, apto para el desarrollo humano y para que las actividades productivas satisfagan las necesidades presentes sin comprometer las de las generaciones futuras."</div>
+    <div class="quote-ref">— Artículo 41, Constitución Nacional Argentina</div>
+  </div>
+
+  <div class="section-head"><i class="ti ti-recycle" aria-hidden="true"></i>Economía circular: producir sin destruir</div>
+  <p class="body-p">La economía circular propone reemplazar el modelo lineal "producir-usar-tirar" por uno donde los materiales permanecen en uso el mayor tiempo posible. Sus principios son tres: diseñar sin residuos, mantener los productos y materiales en uso, y regenerar los sistemas naturales.</p>
+
+  <div class="circle-row">
+    <div class="circle-step">
+      <div class="cs-icon"><i class="ti ti-pencil" aria-hidden="true"></i></div>
+      <h5>Rediseñar</h5>
+      <p>Productos pensados para durar, reparar y reutilizar</p>
+    </div>
+    <div class="circle-step">
+      <div class="cs-icon"><i class="ti ti-arrows-exchange" aria-hidden="true"></i></div>
+      <h5>Reutilizar</h5>
+      <p>Prolongar la vida útil antes de descartar</p>
+    </div>
+    <div class="circle-step">
+      <div class="cs-icon"><i class="ti ti-recycle" aria-hidden="true"></i></div>
+      <h5>Reciclar</h5>
+      <p>Recuperar materiales como insumo productivo</p>
+    </div>
+  </div>
+
+  <p class="body-p">Lejos de ser una utopía, la economía circular genera oportunidades concretas: empleos en reparación y reacondicionamiento, mercados de segunda mano, cadenas de reciclaje formalizadas y reducción de costos productivos para las empresas.</p>
+
+  <div class="section-head"><i class="ti ti-users" aria-hidden="true"></i>Economía popular y recicladores: los eslabones invisibles</div>
+  <p class="body-p">En Argentina, la economía circular tiene un actor fundamental que suele quedar fuera de los discursos institucionales: los cartoneros y recuperadores urbanos. Más de 150.000 personas en todo el país sostienen, con su trabajo cotidiano, una parte esencial del sistema de reciclaje.</p>
+  <p class="body-p">La economía popular no es marginalidad: es resiliencia productiva. Formalizar, capacitar y equipar a estos trabajadores es una política ambiental y social al mismo tiempo. Los materiales reciclables —papel, cartón, plástico, vidrio, metales— tienen valor en el mercado; el desafío es que ese valor llegue a quienes lo generan.</p>
+
+  <div class="highlight-box">
+    <p>En Argentina se generan aproximadamente <strong>45.000 toneladas de residuos por día</strong>. Solo entre el 10 y el 15% se recupera formalmente. El potencial del reciclaje como industria —y como fuente de empleo digno— está enormemente subutilizado.</p>
+  </div>
+
+  <div class="section-head"><i class="ti ti-gavel" aria-hidden="true"></i>El marco legal que nos respalda</div>
+  <p class="body-p">Argentina cuenta con un conjunto normativo sólido que establece derechos y obligaciones ambientales. Conocerlo es el primer paso para exigirlo y aplicarlo.</p>
+
+  <div class="law-cards">
+    <div class="law-card">
+      <div class="law-tag">Constitución · Art. 41</div>
+      <h4>Derecho a un ambiente sano</h4>
+      <p>Consagra el derecho ambiental como derecho humano fundamental y obliga al Estado a protegerlo.</p>
+    </div>
+    <div class="law-card">
+      <div class="law-tag">Ley 25.675</div>
+      <h4>Ley general del ambiente</h4>
+      <p>Establece presupuestos mínimos de protección ambiental, principios como precaución e in dubio pro natura, y el seguro ambiental obligatorio.</p>
+    </div>
+    <div class="law-card">
+      <div class="law-tag">Acuerdo de Escazú</div>
+      <h4>Democracia ambiental</h4>
+      <p>Primer tratado regional de América Latina. Garantiza acceso a información, participación pública y justicia ambiental. Argentina lo ratificó en 2021.</p>
+    </div>
+    <div class="law-card">
+      <div class="law-tag">Ley 25.916</div>
+      <h4>Gestión de residuos sólidos</h4>
+      <p>Regula la generación, transporte, tratamiento y disposición final de residuos domiciliarios en todo el territorio nacional.</p>
+    </div>
+  </div>
+
+  <p class="body-p">El Acuerdo de Escazú merece atención especial: reconoce a los defensores ambientales como sujetos de derecho y obliga a los Estados a garantizar su protección. En un contexto donde conflictos por recursos naturales generan tensiones crecientes, este tratado es una herramienta poderosa para comunidades y organizaciones.</p>
+
+  <div class="section-head"><i class="ti ti-book" aria-hidden="true"></i>Educación ambiental: la raíz del cambio</div>
+  <p class="body-p">Ninguna normativa funciona sin ciudadanía ambiental. La Ley 27.621 de Educación Ambiental Integral, sancionada en 2021, incorpora la educación ambiental como política pública transversal en todos los niveles educativos del país.</p>
+  <p class="body-p">La formación técnica en gestión ambiental —como la que brindan instituciones como el Colegio PPA Francisco— es esencial para llenar el espacio entre la ley escrita y la práctica cotidiana. Técnicos y técnicas formados en territorio conocen la realidad local, hablan el mismo idioma que sus comunidades y pueden traducir la normativa en acciones concretas: campañas de separación, planes de compostaje, auditorías accesibles para pequeñas empresas.</p>
+
+  <div class="quote-block">
+    <div class="quote-text">"Las partes garantizarán el derecho de acceso a la información ambiental que esté en su poder, bajo su control o custodia, de acuerdo con el principio de máxima publicidad."</div>
+    <div class="quote-ref">— Acuerdo de Escazú, Artículo 6</div>
+  </div>
+
+  <div class="section-head"><i class="ti ti-bulb" aria-hidden="true"></i>¿Qué podemos hacer desde hoy?</div>
+  <p class="body-p">La transición hacia una economía circular no es responsabilidad exclusiva del Estado ni de las grandes empresas. Cada actor del sistema tiene un rol:</p>
+  <p class="body-p">Las empresas pueden adoptar logística inversa, extender garantías y diseñar productos modulares. Los municipios pueden formalizar circuitos de reciclaje y educar en la separación en origen. Los ciudadanos pueden elegir reparar antes que reemplazar, comprar segunda mano y exigir información ambiental. Y los profesionales del sector —técnicos, gestores, consultores— pueden ser el puente que conecte la norma con la realidad.</p>
+
+  <div class="highlight-box">
+    <p>La obsolescencia programada es un modelo. La economía circular también es un modelo. La diferencia es que <strong>uno nos empobrece y destruye el planeta</strong>, y el otro <strong>crea empleo, reduce residuos y garantiza derechos</strong>. La elección ya está legislada: ahora hace falta implementarla.</p>
+  </div>
+
+  <div class="tag-row">
+    <span class="tag">Economía circular</span>
+    <span class="tag">Obsolescencia programada</span>
+    <span class="tag">Art. 41 CN</span>
+    <span class="tag">Acuerdo de Escazú</span>
+    <span class="tag">Ley 25.675</span>
+    <span class="tag">Reciclaje</span>
+    <span class="tag">Economía popular</span>
+    <span class="tag">Educación ambiental</span>
+  </div>
+
+  <div class="art-footer">
+    <div class="share-btns">
+      <button class="share-btn" onclick="sendPrompt('Quiero compartir este artículo en LinkedIn. ¿Me ayudás a escribir una intro atractiva?')"><i class="ti ti-brand-linkedin" aria-hidden="true"></i> Compartir ↗</button>
+      <button class="share-btn" onclick="sendPrompt('¿Cómo puedo usar este artículo para ofrecer capacitaciones ambientales a empresas?')"><i class="ti ti-send" aria-hidden="true"></i> Usar para capacitación ↗</button>
+    </div>
+    <button class="cta-inline" onclick="sendPrompt('Quiero contratar a EcoGestora para una capacitación ambiental en mi empresa')">Contactar a EcoGestora</button>
+  </div>
+
+</div>
+</div>
+</body>
+</html>
